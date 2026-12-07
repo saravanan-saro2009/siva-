@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="PCPC Student Portal - a student information and campus updates dashboard for Periyar Centenary Polytechnic College, Vallam, Thanjavur.">
+  <meta name="keywords" content="PCPC, Periyar Centenary Polytechnic College, student portal, student dashboard, Vallam, Thanjavur">
+  <meta name="author" content="PCPC Student Portal">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PCPC Student Portal">
+  <meta property="og:description" content="Student dashboard, academic information, timetable and campus announcements.">
+  <meta property="og:image" content="assets/pcpc-mark.svg">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="assets/pcpc-mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <title>PCPC Student Portal</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="PCPC home">
+        <img src="assets/pcpc-mark.svg" alt="" class="brand-mark">
+        <span><strong>PCPC</strong><small>STUDENT PORTAL</small></span>
+      </a>
+      <div class="side-label">MENU</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <a class="nav-link active" href="#dashboard" data-page="dashboard"><span>▦</span> Dashboard</a>
+        <a class="nav-link" href="#academics" data-page="academics"><span>▤</span> Academics</a>
+        <a class="nav-link" href="#timetable" data-page="timetable"><span>◷</span> Timetable</a>
+        <a class="nav-link" href="#attendance" data-page="attendance"><span>▥</span> Attendance</a>
+        <a class="nav-link" href="#notices" data-page="notices"><span>♧</span> Notices</a>
+        <a class="nav-link" href="#events" data-page="events"><span>✦</span> Events</a>
+        <a class="nav-link" href="#profile" data-page="profile"><span>◎</span> My Profile</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-icon">?</span><strong>Need assistance?</strong><p>Contact your department office for official student records.</p></div>
+        <div class="sidebar-foot">A student-made portal concept<br>Not an official college system</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <div class="crumb">PCPC <span>/</span> <b id="pageCrumb">Dashboard</b></div>
+        <div class="top-actions">
+          <span class="today" id="todayLabel"></span>
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle colour theme" title="Toggle theme">◐</button>
+          <div class="avatar">S</div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="page active" id="dashboard">
+          <div class="welcome-row">
+            <div><p class="eyebrow">STUDENT SPACE</p><h1>Good day, <span id="welcomeName">Student</span> 👋</h1><p class="muted">Here’s what’s happening with your campus today.</p></div>
+            <div class="semester-chip"><span class="pulse"></span> Academic year 2026–27 <b>·</b> Demo view</div>
+          </div>
+          <div class="demo-alert"><b>DEMO PORTAL</b><span>Sample information is shown. It is not connected to PCPC's official student database.</span></div>
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-top"><span>Attendance</span><span class="stat-icon blue">▥</span></div><strong>86%</strong><small class="positive">Sample overview</small><div class="progress"><i style="width:86%"></i></div></article>
+            <article class="stat-card"><div class="stat-top"><span>Subjects</span><span class="stat-icon purple">▤</span></div><strong>6</strong><small class="muted">Illustrative count</small><div class="stat-note">Current semester</div></article>
+            <article class="stat-card"><div class="stat-top"><span>Upcoming exams</span><span class="stat-icon orange">✎</span></div><strong>02</strong><small class="muted">Sample schedule</small><div class="stat-note">Check official notices</div></article>
+            <article class="stat-card"><div class="stat-top"><span>New notices</span><span class="stat-icon green">♧</span></div><strong id="noticeCount">03</strong><small class="muted">Demo announcements</small><div class="stat-note">Latest campus updates</div></article>
+          </div>
+          <div class="section-grid">
+            <section class="panel">
+              <div class="panel-heading"><div><p class="eyebrow">CAMPUS UPDATES</p><h2>Latest notices</h2></div><a href="#notices" class="text-link">View all →</a></div>
+              <div id="dashboardNotices" class="notice-list"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading"><div><p class="eyebrow">YOUR DAY</p><h2>Today’s timetable</h2></div><a href="#timetable" class="text-link">Full timetable →</a></div>
+              <div id="dashboardSchedule" class="schedule-list"></div>
+            </section>
+          </div>
+          <section class="panel events-panel">
+            <div class="panel-heading"><div><p class="eyebrow">GET INVOLVED</p><h2>Campus events</h2></div><a href="#events" class="text-link">Explore events →</a></div>
+            <div id="dashboardEvents" class="event-strip"></div>
+          </section>
+        </section>
+
+        <section class="page" id="academics">
+          <div class="page-heading"><p class="eyebrow">LEARNING</p><h1>Academics</h1><p class="muted">A sample view of your academic subjects and resources.</p></div>
+          <div class="panel"><div class="panel-heading"><h2>Current subjects</h2><span class="tag">Demo data</span></div><div class="table-wrap"><table><thead><tr><th>Subject code</th><th>Subject</th><th>Type</th><th>Faculty</th></tr></thead><tbody id="subjectRows"></tbody></table></div></div>
+          <div class="info-note">Subject names, codes and faculty details must be replaced with information approved by your department.</div>
+        </section>
+
+        <section class="page" id="timetable">
+          <div class="page-heading"><p class="eyebrow">PLAN YOUR WEEK</p><h1>Timetable</h1><p class="muted">Example weekly class schedule for demonstration.</p></div>
+          <div class="panel"><div class="panel-heading"><h2>Weekly schedule</h2><span class="tag">Sample</span></div><div class="table-wrap"><table><thead><tr><th>Day</th><th>9:00–10:00</th><th>10:00–11:00</th><th>11:15–12:15</th><th>1:15–2:15</th><th>2:15–3:15</th></tr></thead><tbody id="timetableRows"></tbody></table></div></div>
+        </section>
+
+        <section class="page" id="attendance">
+          <div class="page-heading"><p class="eyebrow">YOUR PROGRESS</p><h1>Attendance</h1><p class="muted">Illustrative attendance figures. Confirm actual percentages with college records.</p></div>
+          <div class="attendance-summary panel"><div><span class="muted">Overall sample attendance</span><strong>86%</strong><span class="positive">Demo figure only</span></div><div class="big-progress"><i></i></div></div>
+          <div class="panel"><div class="panel-heading"><h2>Subject-wise attendance</h2><span class="tag">Demo data</span></div><div id="attendanceRows" class="attendance-list"></div></div>
+        </section>
+
+        <section class="page" id="notices">
+          <div class="page-heading"><p class="eyebrow">STAY INFORMED</p><h1>Notice board</h1><p class="muted">Announcements and reminders in one place.</p></div>
+          <div class="filter-row"><input id="noticeSearch" type="search" placeholder="Search notices..." aria-label="Search notices"><span class="tag">Sample announcements</span></div>
+          <div id="allNotices" class="notice-grid"></div>
+        </section>
+
+        <section class="page" id="events">
+          <div class="page-heading"><p class="eyebrow">CAMPUS LIFE</p><h1>Events & activities</h1><p class="muted">Discover activities and opportunities around campus.</p></div>
+          <div id="allEvents" class="event-grid"></div>
+        </section>
+
+        <section class="page" id="profile">
+          <div class="page-heading"><p class="eyebrow">YOUR ACCOUNT</p><h1>My profile</h1><p class="muted">Edit this demo profile on this device.</p></div>
+          <div class="profile-layout">
+            <div class="panel profile-card"><div class="profile-avatar">S</div><h2 id="profileName">Student Name</h2><p class="muted">Computer Technology · PCPC</p><span class="tag">Student preview</span></div>
+            <form class="panel profile-form" id="profileForm"><h2>Student details</h2><label>Full name<input id="nameInput" value="Student Name" maxlength="60" required></label><label>Register number<input id="regInput" value="DEMO-0000" maxlength="20"></label><label>Department<input value="Computer Technology" disabled></label><label>College<input value="Periyar Centenary Polytechnic College" disabled></label><button class="primary-btn" type="submit">Save profile on this device</button><p class="form-message" id="profileMessage" role="status"></p></form>
+          </div>
+        </section>
+
+        <footer class="footer"><span>© 2026 PCPC Student Portal · Independent student project</span><span>Not an official college website</span></footer>
+      </div>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
